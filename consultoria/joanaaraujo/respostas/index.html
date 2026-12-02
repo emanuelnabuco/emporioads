@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Respostas do diagnóstico — empório.ads</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23e5231b%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/consultoria/portal.css">
+</head>
+<body class="portal">
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="/" class="logo" aria-label="empório.ads">empório<span class="dot">.</span>ads</a>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="../" id="voltar" hidden>Portal</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="sair" hidden>Sair</button>
+    </div>
+  </div>
+</header>
+
+<div id="gate" class="wrap gate" hidden></div>
+
+<main class="wrap form-wrap" id="conteudo" hidden>
+  <span class="eyebrow-label">Visão do consultor · Diagnóstico</span>
+  <h1 id="titulo">Respostas</h1>
+  <p id="resumo"></p>
+  <div class="resp-acoes">
+    <button type="button" class="btn btn-primary btn-sm" id="imprimir" hidden>Salvar em PDF</button>
+  </div>
+  <div id="lista"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <a href="/" class="logo logo-sm">empório<span class="dot">.</span>ads</a>
+    <p>&copy; <span id="year"></span> empório.ads — Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="/consultoria/vendor/supabase-js-2.116.0.umd.js"></script>
+<script src="/script.js"></script>
+<script type="module" src="respostas.js"></script>
+</body>
+</html>

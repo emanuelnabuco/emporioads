@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Portal de acompanhamento — empório.ads</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23e5231b%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/consultoria/portal.css">
+</head>
+<body class="portal">
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="/" class="logo" aria-label="empório.ads">empório<span class="dot">.</span>ads</a>
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="sair" hidden>Sair</button>
+    </div>
+  </div>
+</header>
+
+<div id="gate" class="wrap gate" hidden></div>
+
+<main id="conteudo" hidden>
+
+  <section class="portal-hero">
+    <div class="wrap">
+      <span class="eyebrow-label" id="eyebrow">Portal de acompanhamento</span>
+      <h1 id="cliente-nome">&nbsp;</h1>
+      <p>Acompanhamento da gestão do escritório.</p>
+
+      <dl class="portal-status">
+        <div>
+          <dt>Fase atual</dt>
+          <dd>Diagnóstico</dd>
+        </div>
+        <div>
+          <dt>Próximo encontro</dt>
+          <dd>A definir</dd>
+        </div>
+        <div>
+          <dt>Próxima tarefa</dt>
+          <dd id="proxima-tarefa">Preencher o diagnóstico</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="portal-boxes">
+    <div class="wrap portal-grid">
+      <a class="card portal-box" id="caixa-diagnostico" href="diagnostico/">
+        <span class="card-index">01</span>
+        <h2>Diagnóstico</h2>
+        <p>Formulário para entendermos como o escritório está hoje.</p>
+        <span class="central-tag" id="tag-diagnostico" hidden></span>
+        <span class="portal-action" id="acao-diagnostico">Abrir formulário →</span>
+      </a>
+      <article class="card portal-box is-soon">
+        <span class="card-index">02</span>
+        <h2>Estrutura proposta</h2>
+        <p>A estrutura que vamos montar para o escritório.</p>
+        <span class="central-tag">Em breve</span>
+      </article>
+      <article class="card portal-box is-soon">
+        <span class="card-index">03</span>
+        <h2>Plano de ação e acompanhamento</h2>
+        <p>Tarefas, responsáveis, prazos e decisões das reuniões.</p>
+        <span class="central-tag">Em breve</span>
+      </article>
+      <article class="card portal-box is-soon">
+        <span class="card-index">04</span>
+        <h2>Documentação</h2>
+        <p>POPs, mapas mentais, modelos e scripts do processo.</p>
+        <span class="central-tag">Em breve</span>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <a href="/" class="logo logo-sm">empório<span class="dot">.</span>ads</a>
+    <p>&copy; <span id="year"></span> empório.ads — Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="/consultoria/vendor/supabase-js-2.116.0.umd.js"></script>
+<script src="/script.js"></script>
+<script type="module" src="portal-home.js"></script>
+</body>
+</html>

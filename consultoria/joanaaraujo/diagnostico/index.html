@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Diagnóstico Mapa Escala Adv — empório.ads</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23e5231b%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/consultoria/portal.css">
+</head>
+<body class="portal">
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="/" class="logo" aria-label="empório.ads">empório<span class="dot">.</span>ads</a>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="../" id="voltar" hidden>Portal</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="sair" hidden>Sair</button>
+    </div>
+  </div>
+</header>
+
+<div id="gate" class="wrap gate" hidden></div>
+
+<main class="wrap form-wrap" id="conteudo" hidden>
+  <span class="eyebrow-label">Caixa 1 · Diagnóstico</span>
+  <h1>Diagnóstico Mapa Escala Adv</h1>
+  <div class="form-intro">
+<p>Este formulário é o primeiro passo antes do nosso encontro. Aqui vamos entender a estrutura atual do seu escritório — gestão, pessoas, financeiro, operação jurídica, atendimento, comercial, marketing, tráfego pago e tecnologia — pra chegarmos no dia do encontro já direto na solução, sem perder tempo com descoberta.</p>
+<p>Seja sincero e objetivo nas respostas. Isso é o que garante que o Mapa que vamos construir juntos seja real, e não genérico.</p>
+<p>Todas as perguntas são obrigatórias. Se não souber um número, responda &quot;não sei&quot;: isso também faz parte do diagnóstico. Não escreva senhas em nenhuma resposta.</p>
+  </div>
+
+  <div class="banner" id="aviso-enviado" role="status" hidden></div>
+
+  <form id="diagnostico">
+<section class="form-block">
+<h2>1. Identificação</h2>
+<div class="q" id="bloco-q1">
+<label for="q1"><span class="q-num">1.</span> Nome completo</label>
+<input type="text" id="q1" name="q1" autocomplete="name" required>
+</div>
+<div class="q" id="bloco-q2">
+<label for="q2"><span class="q-num">2.</span> WhatsApp</label>
+<input type="tel" id="q2" name="q2" autocomplete="tel" required>
+</div>
+<div class="q" id="bloco-q3">
+<label for="q3"><span class="q-num">3.</span> Email</label>
+<input type="email" id="q3" name="q3" autocomplete="email" required>
+</div>
+<div class="q" id="bloco-q4">
+<label for="q4"><span class="q-num">4.</span> Há quantos anos atua com advocacia previdenciária?</label>
+<input type="text" id="q4" name="q4" autocomplete="off" required>
+</div>
+<div class="q" id="bloco-q5">
+<label for="q5"><span class="q-num">5.</span> Seu escritório atende exclusivamente demanda previdenciária?</label>
+<input type="text" id="q5" name="q5" autocomplete="off" required>
+</div>
+<div class="q" id="bloco-q6">
+<label for="q6"><span class="q-num">6.</span> Quantos escritórios/unidades vocês possuem?</label>
+<input type="text" id="q6" name="q6" autocomplete="off" required>
+</div>
+<div class="q" id="bloco-q7">
+<label for="q7"><span class="q-num">7.</span> Qual sua rede social (Instagram)?</label>
+<input type="text" id="q7" name="q7" autocomplete="off" required>
+</div>
+</section>
+<section class="form-block">
+<h2>2. Gestão e rotina</h2>
+<fieldset class="q q-choice" id="bloco-q8">
+<legend><span class="q-num">8.</span> Existe um organograma definido hoje, mesmo que informal?</legend>
+<div class="options">
+<label class="option"><input type="radio" name="q8" value="Sim" required><span>Sim</span></label>
+<label class="option"><input type="radio" name="q8" value="Parcial"><span>Parcial</span></label>
+<label class="option"><input type="radio" name="q8" value="Não"><span>Não</span></label>
+</div>
+<label class="q-detail" for="q8-detalhe">Como funciona?</label>
+<textarea id="q8-detalhe" name="q8-detalhe" rows="2"></textarea>
+</fieldset>
+<div class="q" id="bloco-q9">
+<label for="q9"><span class="q-num">9.</span> Quem toma as decisões estratégicas do escritório? (só a titular, ou existe time de liderança?)</label>
+<textarea id="q9" name="q9" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q10">
+<label for="q10"><span class="q-num">10.</span> Existe rotina de reunião de equipe? Com que frequência?</label>
+<textarea id="q10" name="q10" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q11">
+<label for="q11"><span class="q-num">11.</span> O escritório acompanha algum indicador (KPI) com regularidade?</label>
+<p class="q-hint" id="q11-dica">Ex: taxa de conversão de leads, número de contratos fechados por mês, ticket médio por cliente, taxa de concessão de benefícios, faturamento por advogado. Se não acompanha nenhum, pode responder &quot;não acompanhamos nenhum&quot;.</p>
+<textarea id="q11" name="q11" rows="3" required aria-describedby="q11-dica"></textarea>
+</div>
+<div class="q" id="bloco-q12">
+<label for="q12"><span class="q-num">12.</span> Quantas horas por semana você dedica a tarefas operacionais (atender processo, responder cliente, resolver o dia a dia) versus tarefas estratégicas (planejamento, comercial, gestão)?</label>
+<textarea id="q12" name="q12" rows="3" required></textarea>
+</div>
+<fieldset class="q q-choice" id="bloco-q13">
+<legend><span class="q-num">13.</span> Você consegue se ausentar do escritório sem que a operação pare?</legend>
+<div class="options">
+<label class="option"><input type="radio" name="q13" value="Sim" required><span>Sim</span></label>
+<label class="option"><input type="radio" name="q13" value="Em partes"><span>Em partes</span></label>
+<label class="option"><input type="radio" name="q13" value="Não"><span>Não</span></label>
+</div>
+</fieldset>
+</section>
+<section class="form-block">
+<h2>3. Pessoas</h2>
+<div class="q" id="bloco-q14">
+<label for="q14"><span class="q-num">14.</span> Liste os membros da sua equipe hoje, com nome, função, setor e formação (advogado(a), estagiário(a) ou sem formação em Direito).</label>
+<p class="q-hint" id="q14-dica">Ex: João — advogado — jurídico, processos administrativos; Maria — sem formação em Direito — comercial, atendimento e follow-up de leads</p>
+<textarea id="q14" name="q14" rows="6" required aria-describedby="q14-dica"></textarea>
+</div>
+<div class="q" id="bloco-q15">
+<label for="q15"><span class="q-num">15.</span> Existe divisão clara de funções entre os colaboradores, ou as pessoas &quot;apagam incêndio&quot; em várias frentes?</label>
+<textarea id="q15" name="q15" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q16">
+<label for="q16"><span class="q-num">16.</span> Você sente falta de alguma função na equipe hoje, ou pretende contratar em breve? Pra qual função?</label>
+<textarea id="q16" name="q16" rows="3" required></textarea>
+</div>
+<fieldset class="q q-choice" id="bloco-q17">
+<legend><span class="q-num">17.</span> O escritório já possui POP (Procedimento Operacional Padrão) e/ou manual de conduta para cada função da operação?</legend>
+<div class="options">
+<label class="option"><input type="radio" name="q17" value="Sim, para todas as funções" required><span>Sim, para todas as funções</span></label>
+<label class="option"><input type="radio" name="q17" value="Sim, para algumas"><span>Sim, para algumas</span></label>
+<label class="option"><input type="radio" name="q17" value="Não temos"><span>Não temos</span></label>
+</div>
+<label class="q-detail" for="q17-detalhe">Se tiver, diga quais funções têm POP e quais têm manual de conduta.</label>
+<textarea id="q17-detalhe" name="q17-detalhe" rows="2"></textarea>
+</fieldset>
+<div class="q" id="bloco-q18">
+<label for="q18"><span class="q-num">18.</span> Como uma pessoa nova é treinada e em quanto tempo passa a trabalhar sem supervisão?</label>
+<textarea id="q18" name="q18" rows="3" required></textarea>
+</div>
+<fieldset class="q q-choice" id="bloco-q19">
+<legend><span class="q-num">19.</span> Se um colaborador-chave saísse amanhã, o escritório teria como treinar um substituto rapidamente?</legend>
+<div class="options">
+<label class="option"><input type="radio" name="q19" value="Sim" required><span>Sim</span></label>
+<label class="option"><input type="radio" name="q19" value="Parcialmente"><span>Parcialmente</span></label>
+<label class="option"><input type="radio" name="q19" value="Não"><span>Não</span></label>
+</div>
+</fieldset>
+<div class="q" id="bloco-q20">
+<label for="q20"><span class="q-num">20.</span> Quais tarefas dependem de uma única pessoa?</label>
+<textarea id="q20" name="q20" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q21">
+<label for="q21"><span class="q-num">21.</span> Como cada função é remunerada? Há comissão ou bônus por meta?</label>
+<textarea id="q21" name="q21" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q22">
+<label for="q22"><span class="q-num">22.</span> Cada pessoa conhece a própria meta e sabe como é avaliada?</label>
+<textarea id="q22" name="q22" rows="3" required></textarea>
+</div>
+</section>
+<section class="form-block">
+<h2>4. Financeiro</h2>
+<div class="q" id="bloco-q23">
+<label for="q23"><span class="q-num">23.</span> Qual foi o faturamento bruto médio dos últimos 3 meses?</label>
+<textarea id="q23" name="q23" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q24">
+<label for="q24"><span class="q-num">24.</span> Qual sua meta de faturamento mensal para os próximos 6 meses?</label>
+<textarea id="q24" name="q24" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q25">
+<label for="q25"><span class="q-num">25.</span> Qual é o total de despesas fixas mensais e quais são as maiores?</label>
+<textarea id="q25" name="q25" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q26">
+<label for="q26"><span class="q-num">26.</span> Quanto sobra de lucro por mês, em média?</label>
+<textarea id="q26" name="q26" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q27">
+<label for="q27"><span class="q-num">27.</span> Como os honorários são cobrados (entrada, êxito, parcelas do benefício)?</label>
+<textarea id="q27" name="q27" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q28">
+<label for="q28"><span class="q-num">28.</span> Quanto há a receber hoje? Como são controlados RPVs, precatórios e parcelas?</label>
+<textarea id="q28" name="q28" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q29">
+<label for="q29"><span class="q-num">29.</span> Qual é a inadimplência e como é feita a cobrança depois que o benefício sai?</label>
+<textarea id="q29" name="q29" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q30">
+<label for="q30"><span class="q-num">30.</span> As contas do escritório são separadas das pessoais? Há pró-labore definido?</label>
+<textarea id="q30" name="q30" rows="3" required></textarea>
+</div>
+<fieldset class="q q-choice" id="bloco-q31">
+<legend><span class="q-num">31.</span> O escritório possui uma reserva de emergência?</legend>
+<div class="options">
+<label class="option"><input type="radio" name="q31" value="Sim" required><span>Sim</span></label>
+<label class="option"><input type="radio" name="q31" value="Não"><span>Não</span></label>
+</div>
+<label class="q-detail" for="q31-detalhe">Se sim, quantos meses de despesas ela cobre?</label>
+<textarea id="q31-detalhe" name="q31-detalhe" rows="2"></textarea>
+</fieldset>
+<fieldset class="q q-choice" id="bloco-q32">
+<legend><span class="q-num">32.</span> Como você classificaria a saúde financeira atual do escritório?</legend>
+<div class="options">
+<label class="option"><input type="radio" name="q32" value="Excelente" required><span>Excelente</span></label>
+<label class="option"><input type="radio" name="q32" value="Boa"><span>Boa</span></label>
+<label class="option"><input type="radio" name="q32" value="Razoável"><span>Razoável</span></label>
+<label class="option"><input type="radio" name="q32" value="Preocupante"><span>Preocupante</span></label>
+</div>
+</fieldset>
+</section>
+<section class="form-block">
+<h2>5. Operação jurídica</h2>
+<div class="q" id="bloco-q33">
+<label for="q33"><span class="q-num">33.</span> Descreva o caminho de um cliente, da assinatura do contrato ao recebimento dos honorários. Quem responde por cada passagem?</label>
+<textarea id="q33" name="q33" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q34">
+<label for="q34"><span class="q-num">34.</span> Quanto tempo leva, em média, entre a assinatura do contrato e o protocolo?</label>
+<textarea id="q34" name="q34" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q35">
+<label for="q35"><span class="q-num">35.</span> Qual a quantidade média de processos (judiciais e administrativos) recebidos mensalmente pelo escritório?</label>
+<textarea id="q35" name="q35" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q36">
+<label for="q36"><span class="q-num">36.</span> Possui quantos processos administrativos ativos?</label>
+<textarea id="q36" name="q36" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q37">
+<label for="q37"><span class="q-num">37.</span> Possui quantos processos judiciais ativos?</label>
+<textarea id="q37" name="q37" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q38">
+<label for="q38"><span class="q-num">38.</span> Quantos contratos estão parados sem protocolo hoje, e por quê?</label>
+<textarea id="q38" name="q38" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q39">
+<label for="q39"><span class="q-num">39.</span> Como são controlados prazos, publicações e exigências do INSS? Quem confere se nada passou?</label>
+<textarea id="q39" name="q39" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q40">
+<label for="q40"><span class="q-num">40.</span> Nos últimos 12 meses, houve perda de prazo, perícia ou exigência? O que causou?</label>
+<textarea id="q40" name="q40" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q41">
+<label for="q41"><span class="q-num">41.</span> Como o cliente é preparado para a perícia e a avaliação social?</label>
+<textarea id="q41" name="q41" rows="3" required></textarea>
+</div>
+<fieldset class="q q-choice" id="bloco-q42">
+<legend><span class="q-num">42.</span> Consegue mensurar a taxa de concessão de benefício?</legend>
+<div class="options">
+<label class="option"><input type="radio" name="q42" value="Sim" required><span>Sim</span></label>
+<label class="option"><input type="radio" name="q42" value="Parcial"><span>Parcial</span></label>
+<label class="option"><input type="radio" name="q42" value="Não"><span>Não</span></label>
+</div>
+<label class="q-detail" for="q42-detalhe">Como é medida e qual é a taxa hoje?</label>
+<textarea id="q42-detalhe" name="q42-detalhe" rows="2"></textarea>
+</fieldset>
+</section>
+<section class="form-block">
+<h2>6. Atendimento ao cliente</h2>
+<div class="q" id="bloco-q43">
+<label for="q43"><span class="q-num">43.</span> Como é feito o acompanhamento dos clientes após o fechamento?</label>
+<textarea id="q43" name="q43" rows="3" required></textarea>
+</div>
+<fieldset class="q q-choice" id="bloco-q44">
+<legend><span class="q-num">44.</span> Há alguém responsável pela comunicação de protocolo, andamento processual e suporte ao cliente?</legend>
+<div class="options">
+<label class="option"><input type="radio" name="q44" value="Sim" required><span>Sim</span></label>
+<label class="option"><input type="radio" name="q44" value="Parcial"><span>Parcial</span></label>
+<label class="option"><input type="radio" name="q44" value="Não"><span>Não</span></label>
+</div>
+<label class="q-detail" for="q44-detalhe">Quem e como funciona?</label>
+<textarea id="q44-detalhe" name="q44-detalhe" rows="2"></textarea>
+</fieldset>
+<div class="q" id="bloco-q45">
+<label for="q45"><span class="q-num">45.</span> Em quanto tempo um cliente ativo recebe resposta?</label>
+<textarea id="q45" name="q45" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q46">
+<label for="q46"><span class="q-num">46.</span> Com que frequência o cliente recebe notícia do processo, mesmo sem novidade?</label>
+<textarea id="q46" name="q46" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q47">
+<label for="q47"><span class="q-num">47.</span> Quais são as dúvidas e reclamações mais frequentes?</label>
+<textarea id="q47" name="q47" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q48">
+<label for="q48"><span class="q-num">48.</span> Em que momento vocês pedem indicação e avaliação no Google?</label>
+<textarea id="q48" name="q48" rows="3" required></textarea>
+</div>
+</section>
+<section class="form-block">
+<h2>7. Comercial</h2>
+<div class="q" id="bloco-q49">
+<label for="q49"><span class="q-num">49.</span> Qual é o principal objetivo comercial do escritório? (crescimento, retenção, nicho de mercado, expansão regional etc.)</label>
+<textarea id="q49" name="q49" rows="3" required></textarea>
+</div>
+<fieldset class="q q-choice" id="bloco-q50">
+<legend><span class="q-num">50.</span> Existe um planejamento comercial estruturado, com metas, cronograma e indicadores?</legend>
+<div class="options">
+<label class="option"><input type="radio" name="q50" value="Sim" required><span>Sim</span></label>
+<label class="option"><input type="radio" name="q50" value="Parcial"><span>Parcial</span></label>
+<label class="option"><input type="radio" name="q50" value="Não"><span>Não</span></label>
+</div>
+<label class="q-detail" for="q50-detalhe">Como funciona?</label>
+<textarea id="q50-detalhe" name="q50-detalhe" rows="2"></textarea>
+</fieldset>
+<div class="q" id="bloco-q51">
+<label for="q51"><span class="q-num">51.</span> Quem é responsável pela área comercial? (há um time dedicado ou é função dos sócios/profissionais?)</label>
+<textarea id="q51" name="q51" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q52">
+<label for="q52"><span class="q-num">52.</span> Como é feita a prospecção de novos clientes?</label>
+<textarea id="q52" name="q52" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q53">
+<label for="q53"><span class="q-num">53.</span> Qual é a estrutura do comercial orgânico (indicação)? Quem leva o cliente? Quem analisa o caso? Quem protocola?</label>
+<textarea id="q53" name="q53" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q54">
+<label for="q54"><span class="q-num">54.</span> De cada 10 leads que chegam, quantos fecham contrato? (taxa de conversão)</label>
+<textarea id="q54" name="q54" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q55">
+<label for="q55"><span class="q-num">55.</span> Quantos contratos são fechados mensalmente no digital, e quantos no orgânico?</label>
+<textarea id="q55" name="q55" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q56">
+<label for="q56"><span class="q-num">56.</span> Existe uma estrutura de follow-up definida? Como funciona?</label>
+<textarea id="q56" name="q56" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q57">
+<label for="q57"><span class="q-num">57.</span> Quais são os principais desafios enfrentados pelo setor comercial atualmente?</label>
+<textarea id="q57" name="q57" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q58">
+<label for="q58"><span class="q-num">58.</span> Quais são as maiores oportunidades de crescimento?</label>
+<textarea id="q58" name="q58" rows="3" required></textarea>
+</div>
+</section>
+<section class="form-block">
+<h2>8. Marketing e tráfego pago</h2>
+<div class="q" id="bloco-q59">
+<label for="q59"><span class="q-num">59.</span> De onde vieram os contratos dos últimos 3 meses (indicação, tráfego pago, redes sociais, Google, parceiros)?</label>
+<textarea id="q59" name="q59" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q60">
+<label for="q60"><span class="q-num">60.</span> Há produção de conteúdo? Quem faz e com que frequência?</label>
+<textarea id="q60" name="q60" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q61">
+<label for="q61"><span class="q-num">61.</span> Quais benefícios dão mais resultado e quais vocês querem priorizar?</label>
+<textarea id="q61" name="q61" rows="3" required></textarea>
+</div>
+<fieldset class="q q-choice" id="bloco-q62">
+<legend><span class="q-num">62.</span> Vocês já fazem tráfego pago atualmente?</legend>
+<div class="options">
+<label class="option"><input type="radio" name="q62" value="Sim, invisto atualmente" required><span>Sim, invisto atualmente</span></label>
+<label class="option"><input type="radio" name="q62" value="Já investi, mas parei"><span>Já investi, mas parei</span></label>
+<label class="option"><input type="radio" name="q62" value="Nunca investi"><span>Nunca investi</span></label>
+</div>
+</fieldset>
+<fieldset class="branch" data-branch="investe" hidden disabled>
+<h3>Para quem investe atualmente</h3>
+<div class="q" id="bloco-q63">
+<label for="q63"><span class="q-num">63.</span> Há quanto tempo rodam campanhas?</label>
+<textarea id="q63" name="q63" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q64">
+<label for="q64"><span class="q-num">64.</span> Em quais plataformas vocês anunciam? (Google, Facebook, Instagram, etc.)</label>
+<textarea id="q64" name="q64" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q65">
+<label for="q65"><span class="q-num">65.</span> Qual é o principal objetivo dos anúncios de vocês hoje? (Leads no WhatsApp, agendamento de consulta, branding, autoridade, etc.)</label>
+<textarea id="q65" name="q65" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q66">
+<label for="q66"><span class="q-num">66.</span> Para quais benefícios vocês rodam as campanhas?</label>
+<textarea id="q66" name="q66" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q67">
+<label for="q67"><span class="q-num">67.</span> Qual é a meta de contratos por mês? E se roda campanha para mais de um benefício, qual é a meta de cada um?</label>
+<textarea id="q67" name="q67" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q68">
+<label for="q68"><span class="q-num">68.</span> Qual a média de investimento mensal em tráfego pago?</label>
+<textarea id="q68" name="q68" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q69">
+<label for="q69"><span class="q-num">69.</span> Qual foi o maior investimento feito em um único mês?</label>
+<textarea id="q69" name="q69" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q70">
+<label for="q70"><span class="q-num">70.</span> Quem gerencia as campanhas hoje? Interno ou agência?</label>
+<textarea id="q70" name="q70" rows="3" required></textarea>
+</div>
+<fieldset class="q q-choice" id="bloco-q71">
+<legend><span class="q-num">71.</span> Vocês criam os criativos internamente ou terceirizam?</legend>
+<div class="options">
+<label class="option"><input type="radio" name="q71" value="Internamente" required><span>Internamente</span></label>
+<label class="option"><input type="radio" name="q71" value="Terceirizamos"><span>Terceirizamos</span></label>
+</div>
+</fieldset>
+<div class="q" id="bloco-q72">
+<label for="q72"><span class="q-num">72.</span> Vocês já têm uma média de custo por lead ou por atendimento?</label>
+<textarea id="q72" name="q72" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q73">
+<label for="q73"><span class="q-num">73.</span> Quantos leads chegam do tráfego pago por mês, e quantos viram contrato?</label>
+<textarea id="q73" name="q73" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q74">
+<label for="q74"><span class="q-num">74.</span> Qual é a estrutura do comercial via tráfego pago? Os leads caem direto pra um atendente? Existe pré-qualificação? Quem atende no fechamento, quem analisa o caso e quem protocola?</label>
+<textarea id="q74" name="q74" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q75">
+<label for="q75"><span class="q-num">75.</span> Quanto tempo, em média, leva do primeiro contato até a conversão?</label>
+<textarea id="q75" name="q75" rows="3" required></textarea>
+</div>
+</fieldset>
+<fieldset class="branch" data-branch="parou" hidden disabled>
+<h3>Para quem já investiu, mas parou</h3>
+<div class="q" id="bloco-q76">
+<label for="q76"><span class="q-num">76.</span> Há quanto tempo parou?</label>
+<textarea id="q76" name="q76" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q77">
+<label for="q77"><span class="q-num">77.</span> Qual era o investimento mensal médio enquanto rodava?</label>
+<textarea id="q77" name="q77" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q78">
+<label for="q78"><span class="q-num">78.</span> Por que parou?</label>
+<textarea id="q78" name="q78" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q79">
+<label for="q79"><span class="q-num">79.</span> Pretende voltar a investir?</label>
+<textarea id="q79" name="q79" rows="3" required></textarea>
+</div>
+</fieldset>
+</section>
+<section class="form-block">
+<h2>9. Tecnologia e segurança</h2>
+<div class="q" id="bloco-q80">
+<label for="q80"><span class="q-num">80.</span> Quais ferramentas o escritório usa (sistema jurídico, financeiro, CRM, tarefas, comunicação), para que servem e quanto custam por mês? O que ainda é feito em planilha, WhatsApp ou manualmente?</label>
+<textarea id="q80" name="q80" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q81">
+<label for="q81"><span class="q-num">81.</span> Como é feita a comunicação e a gestão de tarefas entre a equipe?</label>
+<textarea id="q81" name="q81" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q82">
+<label for="q82"><span class="q-num">82.</span> Quais tarefas repetitivas mais consomem tempo?</label>
+<textarea id="q82" name="q82" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q83">
+<label for="q83"><span class="q-num">83.</span> Como é feita a gestão de documentos (digital ou físico)? Onde ficam, quem tem acesso e há backup?</label>
+<textarea id="q83" name="q83" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q84">
+<label for="q84"><span class="q-num">84.</span> Como são guardados os acessos dos clientes ao gov.br, e o que muda quando alguém sai da equipe? _(Não escreva senhas.)_</label>
+<textarea id="q84" name="q84" rows="3" required></textarea>
+</div>
+</section>
+<section class="form-block">
+<h2>10. Visão e prioridades</h2>
+<div class="q" id="bloco-q85">
+<label for="q85"><span class="q-num">85.</span> Qual o maior gargalo que você identifica no escritório hoje?</label>
+<textarea id="q85" name="q85" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q86">
+<label for="q86"><span class="q-num">86.</span> Como você quer que o escritório esteja em 12 meses (faturamento, equipe, rotina)?</label>
+<textarea id="q86" name="q86" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q87">
+<label for="q87"><span class="q-num">87.</span> O que já tentaram mudar e não funcionou?</label>
+<textarea id="q87" name="q87" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q88">
+<label for="q88"><span class="q-num">88.</span> Quais 3 problemas você quer resolver nos próximos 90 dias?</label>
+<textarea id="q88" name="q88" rows="3" required></textarea>
+</div>
+<div class="q" id="bloco-q89">
+<label for="q89"><span class="q-num">89.</span> Quantas horas por semana você e a equipe podem dedicar à implementação?</label>
+<textarea id="q89" name="q89" rows="3" required></textarea>
+</div>
+</section>
+
+    <div class="form-end">
+      <p class="draft-status" id="draft-status" role="status"></p>
+      <button type="submit" class="btn btn-primary btn-lg" id="enviar">Enviar diagnóstico</button>
+    </div>
+  </form>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <a href="/" class="logo logo-sm">empório<span class="dot">.</span>ads</a>
+    <p>&copy; <span id="year"></span> empório.ads — Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="/consultoria/vendor/supabase-js-2.116.0.umd.js"></script>
+<script src="/script.js"></script>
+<script type="module" src="form.js"></script>
+</body>
+</html>

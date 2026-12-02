@@ -1,0 +1,198 @@
+/* Portal de consultoria: complementa o styles.css do site */
+/* Garante que o atributo hidden vença os display: de classes como .btn */
+[hidden] { display: none !important; }
+
+.portal { background: var(--off-white); }
+.portal .site-footer { background: var(--white); }
+
+/* Início do portal */
+.portal-hero {
+  padding: 64px 0 40px;
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-line);
+}
+.portal-hero h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
+
+.portal-status {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 32px 0 0;
+}
+.portal-status div {
+  border: 1px solid var(--gray-line);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+.portal-status dt {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.portal-status dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+  color: var(--black);
+}
+
+/* Caixas */
+.portal-boxes { padding: 40px 0 72px; }
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.portal-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.portal-box h2 { font-size: 1.3rem; }
+.portal-box p { margin-bottom: 24px; }
+.portal-box .central-tag,
+.portal-action { margin-top: auto; }
+.portal-action { font-weight: 600; font-size: .95rem; color: var(--red); }
+.portal-box.is-soon:hover { border-color: var(--gray-line); transform: none; }
+
+/* Formulário */
+.form-wrap { max-width: 760px; padding-top: 48px; padding-bottom: 72px; }
+.form-wrap h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+.form-intro { margin-bottom: 32px; }
+
+.form-block {
+  background: var(--white);
+  border: 1px solid var(--gray-line);
+  border-radius: var(--radius);
+  padding: 28px 24px 8px;
+  margin-bottom: 20px;
+}
+.form-block h2 { font-size: 1.25rem; margin-bottom: 20px; }
+.form-block h3 { font-size: 1rem; margin: 4px 0 18px; }
+
+.form-wrap fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.form-wrap .q { margin-bottom: 24px; }
+.q > label,
+.q legend {
+  display: block;
+  padding: 0;
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: .95rem;
+  color: var(--black);
+}
+.q-num { color: var(--red); }
+.q-hint { font-size: .85rem; margin: -4px 0 10px; }
+
+.form-wrap input[type="text"],
+.form-wrap input[type="tel"],
+.form-wrap input[type="email"],
+.form-wrap textarea {
+  width: 100%;
+  font: inherit;
+  /* 16px evita o zoom automático no iPhone */
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--white);
+  border: 1.5px solid var(--gray-line);
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+.form-wrap textarea { resize: vertical; }
+.form-wrap input:focus-visible,
+.form-wrap textarea:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.options { display: flex; flex-wrap: wrap; gap: 10px; }
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid var(--gray-line);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: .92rem;
+  cursor: pointer;
+}
+.option input { accent-color: var(--red); margin: 0; }
+.option:has(input:checked) { border-color: var(--red); }
+.q-detail {
+  display: block;
+  margin: 14px 0 8px;
+  font-size: .85rem;
+  color: var(--gray);
+}
+
+.form-end { padding-top: 16px; }
+.form-end .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.draft-status { font-size: .85rem; }
+
+@media (max-width: 680px) {
+  .portal-status,
+  .portal-grid { grid-template-columns: 1fr; }
+  .portal-hero { padding-top: 40px; }
+  .form-block { padding: 22px 16px 4px; }
+  .portal .wrap { padding-left: 16px; padding-right: 16px; }
+}
+
+/* Cabeçalho */
+.header-actions { display: flex; align-items: center; gap: 10px; }
+
+/* Tela de login e avisos de acesso */
+.gate { max-width: 520px; padding-top: 72px; padding-bottom: 72px; }
+.gate-card {
+  background: var(--white);
+  border: 1px solid var(--gray-line);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+}
+.gate-card h1 { font-size: 1.6rem; }
+.gate-form label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 8px; color: var(--black); }
+.gate-form input {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  border: 1.5px solid var(--gray-line);
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-bottom: 16px;
+}
+.gate-form input:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; border-color: transparent; }
+.gate-aviso { margin: 12px 0 0; font-size: .9rem; }
+
+/* Aviso de diagnóstico enviado */
+.banner {
+  background: rgba(229,35,27,.06);
+  border: 1px solid rgba(229,35,27,.25);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+/* Página de respostas */
+.resp-acoes { margin: 0 0 24px; }
+.resp { margin-bottom: 22px; }
+.resp-q { margin: 0 0 6px; font-weight: 600; font-size: .95rem; color: var(--black); }
+.resp-a { margin: 0; white-space: pre-wrap; color: var(--ink); }
+.resp-a.is-vazia { color: var(--gray); font-style: italic; }
+.resp-detalhe { margin-top: 6px; }
+.resp-detalhe-rotulo { color: var(--gray); font-size: .85rem; }
+
+@media print {
+  .site-header, .site-footer, .resp-acoes, #gate { display: none !important; }
+  .portal { background: var(--white); }
+  .form-block { border: 0; padding: 0; break-inside: auto; }
+  .form-block h2 { break-after: avoid; }
+  .resp { break-inside: avoid; }
+}
+
+/* Telas estreitas: o cabeçalho quebra em duas linhas em vez de estourar a largura */
+@media (max-width: 520px) {
+  .portal .header-row { height: auto; min-height: 76px; flex-wrap: wrap; row-gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+}
