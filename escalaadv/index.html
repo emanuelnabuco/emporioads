@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>empório.ads — Escala para escritórios de advocacia</title>
+<meta name="description" content="Assista ao vídeo e entenda como a empório.ads estrutura o crescimento de escritórios de advocacia.">
+<!-- Página de campanha: fora do Google para não competir com a home. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23e5231b%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="escalaadv.css">
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2336750556791671');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=2336750556791671&ev=PageView&noscript=1"></noscript>
+<!-- Fim do Meta Pixel -->
+</head>
+<body>
+
+<main class="page">
+  <header class="top">
+    <span class="logo" aria-label="empório.ads">empório<span class="dot">.</span>ads</span>
+  </header>
+
+  <p class="hint">Assista ao vídeo até o final.</p>
+
+  <div class="player" id="player">
+    <video id="vsl" playsinline webkit-playsinline preload="auto" muted autoplay></video>
+
+    <!-- Aparece enquanto o vídeo não existe -->
+    <div class="placeholder" id="placeholder" hidden>
+      <span class="placeholder-dot"></span>
+      <p>Vídeo em produção</p>
+    </div>
+
+    <!-- Autoplay sem som: o toque recomeça do início com som -->
+    <button class="sound-overlay" id="soundOverlay" type="button" hidden>
+      <span class="sound-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M3 10v4a1 1 0 0 0 1 1h3l4 4V5L7 9H4a1 1 0 0 0-1 1Zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4ZM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg>
+      </span>
+      <strong>Seu vídeo já começou</strong>
+      <span>Toque para ouvir</span>
+    </button>
+
+    <!-- Pausa / retomar -->
+    <button class="pause-overlay" id="pauseOverlay" type="button" hidden>
+      <span class="play-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+      </span>
+      <span>Toque para continuar</span>
+    </button>
+
+    <!-- Barra de progresso só de leitura (sem avançar) -->
+    <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+  </div>
+
+  <div class="cta" id="cta" hidden>
+    <a class="btn-whatsapp" id="whatsappBtn" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01Zm-7.01 15.24h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.22 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.25 3.75.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></svg>
+      <span id="whatsappLabel">Quero fechar minha parceria</span>
+    </a>
+  </div>
+
+  <footer class="foot">© empório.ads</footer>
+</main>
+
+<script src="escalaadv.js"></script>
+</body>
+</html>

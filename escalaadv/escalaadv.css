@@ -1,0 +1,209 @@
+:root {
+  --black: #0b0b0c;
+  --ink: #17171a;
+  --white: #ffffff;
+  --red: #e5231b;
+  --red-dark: #c11a13;
+  --muted: #9a9aa0;
+  --whatsapp: #25d366;
+  --whatsapp-dark: #1ebe5b;
+  --radius: 18px;
+  /* Largura do player vertical: celular = largura da tela; computador = limitado pela altura */
+  --player-w: min(100%, 460px, calc((100svh - 190px) * 9 / 16));
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] { display: none !important; }
+
+.page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  gap: 14px;
+}
+
+/* Logo, igual ao da home */
+.top { padding-top: 4px; }
+.logo {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  display: inline-flex;
+  align-items: baseline;
+}
+.logo .dot {
+  color: var(--red);
+  font-size: 1.2em;
+  line-height: 0;
+  margin: 0 .02em;
+}
+
+.hint {
+  margin: 0;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+/* Player vertical 9:16.
+   No celular ocupa a largura; no computador fica limitado pela altura da tela. */
+.player {
+  position: relative;
+  width: var(--player-w);
+  min-width: 260px;
+  aspect-ratio: 9 / 16;
+  background: #000;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06);
+}
+
+.player video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+/* Sem vídeo ainda */
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: radial-gradient(circle at 50% 40%, #1d1d21 0%, #0b0b0c 70%);
+}
+.placeholder p { margin: 0; color: var(--muted); font-size: .95rem; }
+.placeholder-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--red);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+/* Sobreposições de toque */
+.sound-overlay,
+.pause-overlay {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  margin: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--white);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sound-overlay { background: rgba(11, 11, 12, .35); }
+.pause-overlay { background: rgba(11, 11, 12, .55); }
+
+.sound-overlay strong {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+}
+.sound-overlay span:last-child,
+.pause-overlay span:last-child { font-size: .95rem; opacity: .9; }
+
+.sound-icon,
+.play-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--red);
+  margin-bottom: 8px;
+  box-shadow: 0 0 0 0 rgba(229, 35, 27, .6);
+  animation: ring 1.8s ease-out infinite;
+}
+.play-icon { animation: none; }
+.play-icon svg { margin-left: 4px; }
+
+/* Progresso só de leitura */
+.progress {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 5px;
+  background: rgba(255, 255, 255, .18);
+  pointer-events: none;
+}
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: var(--red);
+  transition: width .25s linear;
+}
+
+/* Botão do WhatsApp */
+.cta {
+  width: var(--player-w);
+  min-width: 260px;
+  animation: rise .45s ease-out both;
+}
+.btn-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 17px 14px;
+  border-radius: 999px;
+  background: var(--whatsapp);
+  color: #062b14;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, .35);
+  animation: nudge 2.4s ease-in-out 1s infinite;
+  transition: background .15s ease, transform .15s ease;
+}
+.btn-whatsapp:hover { background: var(--whatsapp-dark); }
+.btn-whatsapp:active { transform: scale(.98); }
+
+.foot {
+  margin-top: auto;
+  font-size: .8rem;
+  color: #5c5c62;
+}
+
+@keyframes pulse { 50% { opacity: .35; transform: scale(.85); } }
+@keyframes ring {
+  0% { box-shadow: 0 0 0 0 rgba(229, 35, 27, .6); }
+  100% { box-shadow: 0 0 0 22px rgba(229, 35, 27, 0); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nudge {
+  0%, 88%, 100% { transform: none; }
+  92% { transform: scale(1.04); }
+  96% { transform: scale(.99); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
