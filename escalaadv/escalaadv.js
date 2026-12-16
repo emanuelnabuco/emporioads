@@ -15,13 +15,8 @@ const CONFIG = {
   buttonAtSeconds: null,
   buttonBeforeEndSeconds: 60,
 
-  whatsappNumber: "5586995006787",
-
-  // PROVISÓRIA — a frase padrão ainda vai ser definida.
-  whatsappMessage:
-    "Oi! Assisti ao vídeo completo e entendi como o método funciona. " +
-    "Tenho certeza de que é o que meu escritório precisa e quero entrar na parceria. " +
-    "Podemos conversar sobre os valores?",
+  // O botão leva ao quiz de pré-qualificação (é lá que fica o WhatsApp).
+  quizUrl: "quiz/",
 
   buttonLabel: "Quero fechar minha parceria",
 
@@ -37,8 +32,8 @@ const soundOverlay = document.getElementById("soundOverlay");
 const pauseOverlay = document.getElementById("pauseOverlay");
 const progressBar = document.getElementById("progressBar");
 const cta = document.getElementById("cta");
-const whatsappBtn = document.getElementById("whatsappBtn");
-const whatsappLabel = document.getElementById("whatsappLabel");
+const quizBtn = document.getElementById("quizBtn");
+const quizLabel = document.getElementById("quizLabel");
 
 let started = false; // já tocou com som
 let unlocked = false;
@@ -71,12 +66,11 @@ function showButton(fromWatching) {
   }
 }
 
-// Link e texto do botão
-whatsappLabel.textContent = CONFIG.buttonLabel;
-whatsappBtn.href =
-  "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(CONFIG.whatsappMessage);
-whatsappBtn.addEventListener("click", () => {
-  track("Contact", { content_name: "escalaadv" });
+// Link e texto do botão (repassa os parâmetros do anúncio para o quiz)
+quizLabel.textContent = CONFIG.buttonLabel;
+quizBtn.href = CONFIG.quizUrl + location.search;
+quizBtn.addEventListener("click", () => {
+  track("QuizAberto", {}, true);
 });
 
 if (storageGet()) showButton(false);

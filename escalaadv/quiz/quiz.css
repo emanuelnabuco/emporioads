@@ -1,0 +1,103 @@
+.quiz {
+  width: min(100%, 460px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 8px;
+}
+
+.quiz-progress {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  overflow: hidden;
+}
+.quiz-progress div {
+  height: 100%;
+  width: 0;
+  background: var(--red);
+  transition: width .3s ease;
+}
+
+.step { animation: rise .3s ease-out both; }
+.step-count {
+  margin: 0 0 6px;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.step h1 {
+  margin: 0 0 20px;
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.25;
+  outline: none;
+}
+
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option {
+  width: 100%;
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: #151518;
+  color: var(--white);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.option:hover,
+.option:focus-visible { border-color: var(--red); background: #1d1d21; }
+.option.selected { border-color: var(--red); background: rgba(229, 35, 27, .16); }
+
+form { display: flex; flex-direction: column; gap: 14px; }
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: .9rem;
+  font-weight: 500;
+}
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: #151518;
+  color: var(--white);
+  font: inherit;
+  font-size: 16px; /* evita zoom automático no iPhone */
+}
+input:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.btn-send {
+  margin-top: 6px;
+  padding: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.btn-send:hover { background: var(--red-dark); }
+
+.consent { margin: 0; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+
+.result p { margin: 0 0 22px; color: var(--muted); line-height: 1.6; }
+
+.btn-back {
+  align-self: flex-start;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}

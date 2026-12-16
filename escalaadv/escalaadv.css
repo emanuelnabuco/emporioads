@@ -161,7 +161,8 @@ html, body {
   min-width: 260px;
   animation: rise .45s ease-out both;
 }
-.btn-whatsapp {
+.btn-whatsapp,
+.btn-quiz {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -181,7 +182,16 @@ html, body {
   transition: background .15s ease, transform .15s ease;
 }
 .btn-whatsapp:hover { background: var(--whatsapp-dark); }
-.btn-whatsapp:active { transform: scale(.98); }
+.btn-whatsapp:active,
+.btn-quiz:active { transform: scale(.98); }
+
+/* Botão da página do vídeo (leva ao quiz) */
+.btn-quiz {
+  background: var(--red);
+  color: var(--white);
+  box-shadow: 0 10px 30px rgba(229, 35, 27, .35);
+}
+.btn-quiz:hover { background: var(--red-dark); }
 
 .foot {
   margin-top: auto;
