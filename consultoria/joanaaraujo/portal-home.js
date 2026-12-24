@@ -42,7 +42,7 @@ if (contexto) {
     acaoPlano.hidden = false;
     if (papel === 'consultor') acaoPlano.textContent = 'Ver delegação →';
     else if (delegacao.status === 'enviado') acaoPlano.textContent = 'Ver delegação →';
-    else document.getElementById('proxima-tarefa').textContent = 'Escolher quem assume cada tarefa';
+    else document.getElementById('proxima-tarefa').textContent = 'Definir quem faz cada atividade';
   }
 
   if (linha?.status === 'enviado') {

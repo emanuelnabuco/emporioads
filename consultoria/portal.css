@@ -214,7 +214,35 @@
   padding: 10px 12px;
 }
 .form-wrap select:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; border-color: transparent; }
-.tarefa-mudou { margin: 8px 0 0; font-size: .85rem; color: var(--red); }
+.tarefa-escolhas .tarefa-campo { min-width: 0; }
+.setor > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+.setor > summary::-webkit-details-marker { display: none; }
+.setor > summary h2 { margin: 0; }
+.setor > summary::after { content: "▾"; color: var(--gray); }
+.setor[open] > summary { margin-bottom: 16px; }
+.setor[open] > summary::after { content: "▴"; }
+.setor > summary:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.setor-conta { margin-left: auto; font-size: .85rem; color: var(--gray); }
+.setor-responsavel { background: var(--off-white); border-radius: 10px; padding: 12px; margin-bottom: 16px; }
+.setor-responsavel span { font-weight: 600; color: var(--black); }
+.participa summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--white);
+  border: 1.5px solid var(--gray-line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.participa summary::-webkit-details-marker { display: none; }
+.participa summary::after { content: "▾"; margin-left: auto; color: var(--gray); }
+.participa summary:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+.participa-opcoes { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; }
+.participa-opcoes .option span { display: inline; margin: 0; font-size: inherit; color: inherit; }
 
 @media (max-width: 520px) {
   .tarefa-escolhas { grid-template-columns: 1fr; }

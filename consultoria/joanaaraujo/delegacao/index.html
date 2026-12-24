@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Delegação de tarefas — empório.ads</title>
+<title>Atividades por setor — empório.ads</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23e5231b%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,10 +28,14 @@
 
 <main class="wrap form-wrap" id="conteudo" hidden>
   <span class="eyebrow-label">Delegação</span>
-  <h1>Quem assume cada tarefa</h1>
+  <h1>Atividades por setor</h1>
   <div class="form-intro">
-    <p>Para cada tarefa, escolha o que fazer com ela e quem assume. A classificação já vem com uma sugestão, que você pode mudar.</p>
-    <p><strong>Manter:</strong> continua com quem faz hoje. <strong>Delegar:</strong> outra pessoa passa a fazer. <strong>Documentar:</strong> escrever o passo a passo.</p>
+    <p>Toque no nome do setor para abrir. Em cada setor, confirme o responsável. Em cada atividade, diga quem faz, quem participa, quem aprova e em que pé está o passo a passo (POP). Deixe em branco quando ninguém participa ou aprova.</p>
+    <p>
+      <strong>Não existe:</strong> ainda não foi escrito.<br>
+      <strong>Em escrita:</strong> está sendo feito.<br>
+      <strong>Feito:</strong> pronto para qualquer pessoa seguir.
+    </p>
   </div>
 
   <p class="banner" id="aviso" role="status" hidden></p>
@@ -41,7 +45,6 @@
 
     <div class="form-end">
       <p class="draft-status" id="status" role="status"></p>
-      <button type="submit" class="btn btn-primary" id="enviar" hidden>Enviar para a consultoria</button>
       <button type="button" class="btn btn-ghost" id="imprimir" hidden>Imprimir ou salvar em PDF</button>
     </div>
   </form>
