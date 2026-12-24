@@ -74,9 +74,15 @@ function cartao(tarefa, equipe) {
   return { node, faz };
 }
 
+function faltou(alvo, id, rotulo) {
+  const texto = el('textarea', { rows: 3, id, value: alvo.faltou || '' });
+  texto.addEventListener('input', () => { alvo.faltou = texto.value; });
+  return el('div', { className: 'q' }, el('label', { htmlFor: id }, rotulo), texto);
+}
+
 function desenhar(dados) {
   lista.replaceChildren();
-  dados.setores.forEach((setor) => {
+  dados.setores.forEach((setor, indice) => {
     const cartoes = dados.tarefas.filter((t) => t.setor === setor.nome).map((t) => ({ tarefa: t, ...cartao(t, dados.equipe) }));
     const responsavel = seletor(dados.equipe, setor.responsavel, (novo) => {
       // Quem seguia o responsável anterior passa a seguir o novo; as exceções ficam como estão.
@@ -94,19 +100,13 @@ function desenhar(dados) {
         el('summary', {}, el('h2', {}, setor.nome), el('span', { className: 'setor-conta' }, `${cartoes.length} atividades`)),
         el('div', { className: 'setor-responsavel' }, campo('Responsável pelo setor', responsavel)),
         ...cartoes.map((c) => c.node),
+        faltou(setor, `faltou-${indice}`, 'Falta alguma atividade neste setor?'),
       ),
     );
   });
 
-  const faltou = el('textarea', { rows: 4, id: 'faltou', value: dados.faltou || '' });
-  faltou.addEventListener('input', () => { dados.faltou = faltou.value; });
-  lista.append(
-    el(
-      'section',
-      { className: 'form-block' },
-      el('div', { className: 'q' }, el('label', { htmlFor: 'faltou' }, 'Falta alguma atividade?'), faltou),
-    ),
-  );
+  // Texto escrito no antigo campo geral continua visível.
+  if (dados.faltou) lista.append(el('section', { className: 'form-block' }, faltou(dados, 'faltou-geral', 'Falta alguma atividade?')));
 }
 
 // Setor recolhido não sai na impressão, então abre todos antes de imprimir.
