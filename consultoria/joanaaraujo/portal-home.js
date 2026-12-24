@@ -28,6 +28,23 @@ if (contexto) {
     document.getElementById('proxima-tarefa').textContent = 'A definir';
   }
 
+  // A caixa 03 só abre quando o quadro de delegação existe no banco.
+  const { data: delegacao } = await supabase
+    .from('consultoria_respostas')
+    .select('status')
+    .eq('cliente_id', cliente.id)
+    .eq('formulario', 'delegacao')
+    .maybeSingle();
+  if (delegacao) {
+    document.getElementById('caixa-plano').classList.remove('is-soon');
+    document.getElementById('tag-plano').hidden = true;
+    const acaoPlano = document.getElementById('acao-plano');
+    acaoPlano.hidden = false;
+    if (papel === 'consultor') acaoPlano.textContent = 'Ver delegação →';
+    else if (delegacao.status === 'enviado') acaoPlano.textContent = 'Ver delegação →';
+    else document.getElementById('proxima-tarefa').textContent = 'Escolher quem assume cada tarefa';
+  }
+
   if (linha?.status === 'enviado') {
     tag.textContent = `Enviado em ${formatarData(linha.enviado_em)}`;
     tag.hidden = false;
